@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>بطولة الصحاب | FIFA</title>
+<meta name="description" content="بطولة صحاب: أسماء اللاعبين، جدول الماتشات، النتايج، الترتيب، قرعة الفرق وسجل المواجهات. صفحة عربية بسيطة تعمل في المتصفح.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1218;
+    --panel: #171c26;
+    --panel-2: #1e2532;
+    --line: #2b3444;
+    --text: #e8ecf4;
+    --muted: #9aa6ba;
+    --green: #17c07a;
+    --green-dark: #12a267;
+    --gold: #f5c451;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Cairo", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #0b0e13;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  header.top a { color: var(--text); text-decoration: none; font-weight: 700; }
+  header.top .back { color: var(--muted); font-weight: 500; font-size: 14px; }
+  main { max-width: 940px; margin: 0 auto; padding: 22px 16px 60px; }
+  h1 { font-size: 1.6rem; margin: 6px 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 22px; font-size: 14px; }
+  section.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  section.card h2 { font-size: 1.1rem; margin: 0 0 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type="text"], input[type="number"] {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  input[type="text"] { flex: 1; min-width: 160px; }
+  input[type="number"] { width: 68px; text-align: center; }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: var(--green);
+    color: #04231a;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  button:hover { background: var(--green-dark); color: #fff; }
+  button.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+  button.ghost:hover { background: #26303f; }
+  button.tiny { padding: 4px 10px; font-size: 12px; border-radius: 8px; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  ul.players { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  ul.players li {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 12px; font-size: 14px;
+  }
+  .empty { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  td.name, th.name { text-align: right; }
+  tr.leader td { color: var(--gold); font-weight: 700; }
+  .fixture {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+  }
+  .fixture:last-child { border-bottom: none; }
+  .fixture .vs { color: var(--muted); font-size: 13px; }
+  .fixture .who { min-width: 90px; font-size: 14px; }
+  .fixture .saved { color: var(--green); font-size: 12px; }
+  .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .team { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .team h3 { margin: 0 0 8px; font-size: 14px; color: var(--gold); }
+  .team ol { margin: 0; padding-inline-start: 20px; font-size: 14px; }
+  .h2h { display: flex; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .h2h:last-child { border-bottom: none; }
+  .h2h .score { color: var(--gold); font-weight: 700; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  @media (max-width: 560px) {
+    .teams { grid-template-columns: 1fr; }
+    .fixture .who { min-width: 70px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html">FIFA GAME</a>
+  <a class="back" href="index.html">رجوع للصفحة الرئيسية</a>
+</header>
+
+<main>
+  <h1>بطولة الصحاب</h1>
+  <p class="lead">اكتب أسماء اللاعبين، البطولة هتعمل جدول الماتشات وتحسب الترتيب لوحدها. البيانات محفوظة على المتصفح ده بس.</p>
+
+  <section class="card">
+    <h2>اللاعبين</h2>
+    <form id="add-player" class="row">
+      <input type="text" id="player-name" placeholder="اسم اللاعب" maxlength="24" autocomplete="off" />
+      <button type="submit">ضيف لاعب</button>
+    </form>
+    <ul class="players" id="players"></ul>
+    <p class="empty" id="players-empty">مفيش لاعبين لسه. ضيف ٢ على الأقل عشان تعمل جدول.</p>
+  </section>
+
+  <section class="card">
+    <h2>الجدول والنتايج</h2>
+    <div class="row" style="margin-bottom:8px">
+      <button type="button" id="make-fixtures" class="ghost">اعمل جدول الماتشات</button>
+    </div>
+    <div id="fixtures"></div>
+    <p class="empty" id="fixtures-empty">لسه مفيش جدول. اضغط «اعمل جدول الماتشات».</p>
+  </section>
+
+  <section class="card">
+    <h2>الترتيب</h2>
+    <div id="standings"></div>
+  </section>
+
+  <section class="card">
+    <h2>قرعة الفرق</h2>
+    <div class="row"><button type="button" id="draw-teams" class="ghost">اقسم اللاعبين على فريقين</button></div>
+    <div id="teams"></div>
+  </section>
+
+  <section class="card">
+    <h2>سجل المواجهات</h2>
+    <div id="h2h"></div>
+    <p class="empty" id="h2h-empty">لسه مفيش نتايج مسجلة.</p>
+  </section>
+
+  <section class="card">
+    <h2>نسخة احتياطية</h2>
+    <div class="row">
+      <button type="button" id="export" class="ghost">تصدير البطولة</button>
+      <button type="button" id="import-btn" class="ghost">استيراد ملف</button>
+      <input type="file" id="import-file" accept="application/json,.json" style="display:none" />
+      <button type="button" id="reset" class="ghost">مسح كل حاجة</button>
+    </div>
+    <p class="hint">التصدير بينزّل ملف صغير تقدر تحفظه أو تبعته لصاحبك، والاستيراد بيرجّع نفس البطولة.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var KEY = "fifa-tournament-v1";
+  var state = { players: [], fixtures: [], results: {} };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.players)) {
+        state.players = parsed.players.filter(function (n) { return typeof n === "string"; });
+        state.fixtures = Array.isArray(parsed.fixtures) ? parsed.fixtures : [];
+        state.results = parsed.results && typeof parsed.results === "object" ? parsed.results : {};
+      }
+    } catch (e) { /* بيانات تالفة، نبدأ من جديد */ }
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* المتصفح رافض التخزين */ }
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function renderPlayers() {
+    var list = document.getElementById("players");
+    list.innerHTML = "";
+    state.players.forEach(function (name) {
+      var li = el("li");
+      li.appendChild(el("span", null, name));
+      var rm = el("button", "tiny ghost", "×");
+      rm.type = "button";
+      rm.setAttribute("aria-label", "امسح " + name);
+      rm.addEventListener("click", function () {
+        state.players = state.players.filter(function (p) { return p !== name; });
+        state.fixtures = state.fixtures.filter(function (f) { return f.a !== name && f.b !== name; });
+        Object.keys(state.results).forEach(function (k) { if (k.indexOf(name + "|") === 0 || k.indexOf("|" + name) > -1) delete state.results[k]; });
+        save(); renderAll();
+      });
+      li.appendChild(rm);
+      list.appendChild(li);
+    });
+    document.getElementById("players-empty").style.display = state.players.length ? "none" : "block";
+  }
+
+  function renderFixtures() {
+    var box = document.getElementById("fixtures");
+    box.innerHTML = "";
+    state.fixtures.forEach(function (f) {
+      var key = f.a + "|" + f.b;
+      var res = state.results[key];
+      var row = el("div", "fixture");
+      row.appendChild(el("span", "who", f.a));
+      var g1 = el("input"); g1.type = "number"; g1.min = "0"; g1.max = "99"; g1.value = res ? res.a : "";
+      g1.setAttribute("aria-label", "أهداف " + f.a);
+      row.appendChild(g1);
+      row.appendChild(el("span", "vs", "—"));
+      var g2 = el("input"); g2.type = "number"; g2.min = "0"; g2.max = "99"; g2.value = res ? res.b : "";
+      g2.setAttribute("aria-label", "أهداف " + f.b);
+      row.appendChild(g2);
+      row.appendChild(el("span", "who", f.b));
+      var saveBtn = el("button", "tiny", "حفظ");
+      saveBtn.type = "button";
+      saveBtn.addEventListener("click", function () {
+        if (g1.value === "" || g2.value === "") return;
+        state.results[key] = { a: Number(g1.value), b: Number(g2.value) };
+        save(); renderAll();
+      });
+      row.appendChild(saveBtn);
+      if (res) row.appendChild(el("span", "saved", "مسجلة"));
+      box.appendChild(row);
+    });
+    document.getElementById("fixtures-empty").style.display = state.fixtures.length ? "none" : "block";
+  }
+
+  function table() {
+    var rows = {};
+    state.players.forEach(function (p) {
+      rows[p] = { name: p, played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, points: 0 };
+    });
+    state.fixtures.forEach(function (f) {
+      var res = state.results[f.a + "|" + f.b];
+      if (!res || !rows[f.a] || !rows[f.b]) return;
+      var A = rows[f.a], B = rows[f.b];
+      A.played++; B.played++;
+      A.gf += res.a; A.ga += res.b;
+      B.gf += res.b; B.ga += res.a;
+      if (res.a > res.b) { A.won++; B.lost++; A.points += 3; }
+      else if (res.a < res.b) { B.won++; A.lost++; B.points += 3; }
+      else { A.drawn++; B.drawn++; A.points++; B.points++; }
+    });
+    return Object.keys(rows).map(function (k) { return rows[k]; }).sort(function (x, y) {
+      if (y.points !== x.points) return y.points - x.points;
+      var xd = x.gf - x.ga, yd = y.gf - y.ga;
+      if (yd !== xd) return yd - xd;
+      if (y.gf !== x.gf) return y.gf - x.gf;
+      return x.name.localeCompare(y.name, "ar");
+    });
+  }
+
+  function renderStandings() {
+    var box = document.getElementById("standings");
+    var data = table();
+    if (!data.length) { box.innerHTML = '<p class="empty">ضيف لاعبين الأول.</p>'; return; }
+    var t = el("table");
+    var head = el("tr");
+    ["اللاعب", "لعب", "فاز", "تعادل", "خسر", "له", "عليه", "النقاط"].forEach(function (h, i) {
+      head.appendChild(el("th", i === 0 ? "name" : null, h));
+    });
+    t.appendChild(head);
+    data.forEach(function (r, i) {
+      var tr = el("tr", i === 0 && r.points > 0 ? "leader" : null);
+      tr.appendChild(el("td", "name", r.name));
+      [r.played, r.won, r.drawn, r.lost, r.gf, r.ga, r.points].forEach(function (v) {
+        tr.appendChild(el("td", null, String(v)));
+      });
+      t.appendChild(tr);
+    });
+    box.innerHTML = "";
+    box.appendChild(t);
+  }
+
+  function renderH2H() {
+    var box = document.getElementById("h2h");
+    box.innerHTML = "";
+    var lines = [];
+    state.fixtures.forEach(function (f) {
+      var res = state.results[f.a + "|" + f.b];
+      if (!res) return;
+      lines.push({ a: f.a, b: f.b, ra: res.a, rb: res.b });
+    });
+    document.getElementById("h2h-empty").style.display = lines.length ? "none" : "block";
+    if (!lines.length) return;
+    var tally = {};
+    lines.forEach(function (l) {
+      var key = [l.a, l.b].sort().join(" | ");
+      if (!tally[key]) tally[key] = { one: l.a, two: l.b, w1: 0, w2: 0, draws: 0 };
+      var t = tally[key];
+      if (l.ra === l.rb) t.draws++;
+      else if (l.ra > l.rb) { if (l.a === t.one) t.w1++; else t.w2++; }
+      else { if (l.b === t.one) t.w1++; else t.w2++; }
+    });
+    Object.keys(tally).forEach(function (k) {
+      var t = tally[k];
+      var row = el("div", "h2h");
+      row.appendChild(el("span", null, t.one + " ضد " + t.two));
+      row.appendChild(el("span", "score", t.w1 + " — " + t.draws + " — " + t.w2));
+      box.appendChild(row);
+    });
+  }
+
+  function renderTeams(draw) {
+    var box = document.getElementById("teams");
+    box.innerHTML = "";
+    if (!draw) return;
+    [["فريق أ", draw.a], ["فريق ب", draw.b]].forEach(function (pair) {
+      var card = el("div", "team");
+      card.appendChild(el("h3", null, pair[0]));
+      var ol = el("ol");
+      pair[1].forEach(function (n) { ol.appendChild(el("li", null, n)); });
+      card.appendChild(ol);
+      box.appendChild(card);
+    });
+  }
+
+  function renderAll() {
+    renderPlayers();
+    renderFixtures();
+    renderStandings();
+    renderH2H();
+  }
+
+  document.getElementById("add-player").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("player-name");
+    var name = input.value.trim();
+    if (!name) return;
+    if (state.players.indexOf(name) === -1) {
+      state.players.push(name);
+      save(); renderAll();
+    }
+    input.value = "";
+    input.focus();
+  });
+
+  document.getElementById("make-fixtures").addEventListener("click", function () {
+    var p = state.players;
+    if (p.length < 2) return;
+    var fixtures = [];
+    for (var i = 0; i < p.length; i++) {
+      for (var j = i + 1; j < p.length; j++) fixtures.push({ a: p[i], b: p[j] });
+    }
+    state.fixtures = fixtures;
+    state.results = {};
+    save(); renderAll();
+  });
+
+  document.getElementById("draw-teams").addEventListener("click", function () {
+    var pool = state.players.slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    var half = Math.ceil(pool.length / 2);
+    renderTeams({ a: pool.slice(0, half), b: pool.slice(half) });
+  });
+
+  document.getElementById("export").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "fifa-tournament.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("import-btn").addEventListener("click", function () {
+    document.getElementById("import-file").click();
+  });
+
+  document.getElementById("import-file").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(reader.result);
+        if (!parsed || !Array.isArray(parsed.players)) return;
+        state.players = parsed.players.filter(function (n) { return typeof n === "string"; });
+        state.fixtures = Array.isArray(parsed.fixtures) ? parsed.fixtures : [];
+        state.results = parsed.results && typeof parsed.results === "object" ? parsed.results : {};
+        save(); renderAll();
+      } catch (err) { /* ملف مش صالح */ }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!window.confirm("متأكد إنك عايز تمسح البطولة كلها؟")) return;
+    state = { players: [], fixtures: [], results: {} };
+    save(); renderAll(); renderTeams(null);
+  });
+
+  load();
+  renderAll();
+})();
+</script>
+</body>
+</html>
