@@ -69,10 +69,10 @@
     <div class="container">
     <h2>صور من داخل اللعبة</h2>
     <div class="gallery-grid">
-        <img src="./img/download (1).jpeg" alt="fifa1" loading="lazy">
-        <img src="./img/download (2).jpeg" alt="fifa2" loading="lazy">
-        <img src="./img/download.jpeg" alt="fifa3" loading="lazy">
-        <img src="./img/images (1).jpeg" alt="fifa4" loading="lazy">
+        <img src="./img/download (1).jpeg" alt="لقطة من داخل لعبة FIFA" loading="lazy">
+        <img src="./img/download (2).jpeg" alt="لاعب أثناء مباراة في FIFA" loading="lazy">
+        <img src="./img/download.jpeg" alt="شاشة اختيار الفريق في FIFA" loading="lazy">
+        <img src="./img/images (1).jpeg" alt="غلاف لعبة FIFA" loading="lazy">
     </div>
     </div>
 </section>
@@ -81,8 +81,8 @@
 <section id="download" class="download">
     <div class="container">
     <h2>حمل اللعبة الآن</h2>
-    <p>هذه نسخة عرض تجريبية من الصفحة، ورابط التحميل غير متوفر حاليًا.</p>
-    <a class="btn disabled" aria-disabled="true">تحميل اللعبة <small>(غير متاح حاليًا)</small></a>
+    <p id="download-note">هذه نسخة عرض تجريبية من الصفحة، ورابط التحميل غير متوفر حاليًا.</p>
+    <a class="btn disabled" aria-disabled="true" role="button">تحميل اللعبة <small>(غير متاح حاليًا)</small></a>
     </div>
 </section>
 
@@ -98,7 +98,7 @@
 <!-- Footer -->
 <footer class="footer">
     <div class="container footer-content">
-    <p>&copy; 2025 FIFA GAME. جميع الحقوق محفوظة.</p>
+    <p>&copy; <span id="footer-year">2026</span> FIFA GAME. جميع الحقوق محفوظة.</p>
     <div class="social">
         <a class="disabled" aria-disabled="true" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         <a class="disabled" aria-disabled="true" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -115,8 +115,9 @@
 <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
   AOS.init({
-    duration: 3000, // المدة بالمللي ثانية
+    duration: 700,  // كانت 3000 والحركة كانت بطيئة جدًا
     once: true,     // يظهر مرة واحدة فقط
+    disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   });
 </script>
 
