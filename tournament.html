@@ -143,6 +143,7 @@
     </div>
     <div id="fixtures"></div>
     <p class="empty" id="fixtures-empty">لسه مفيش جدول. اضغط «اعمل جدول الماتشات».</p>
+    <p class="hint">لو عملت جدول جديد أو مسحت لاعب عنده نتايج، الصفحة هتسألك الأول قبل ما تمسح أي نتيجة.</p>
   </section>
 
   <section class="card">
@@ -213,6 +214,10 @@
       rm.type = "button";
       rm.setAttribute("aria-label", "امسح " + name);
       rm.addEventListener("click", function () {
+        var hasResults = Object.keys(state.results).some(function (k) {
+          return k.indexOf(name + "|") === 0 || k.slice(-(name.length + 1)) === "|" + name;
+        });
+        if (hasResults && !window.confirm("في نتايج مسجلة لـ " + name + ". لو مسحته هتتمسح نتايجه من البطولة. أكمل؟")) return;
         state.players = state.players.filter(function (p) { return p !== name; });
         state.fixtures = state.fixtures.filter(function (f) { return f.a !== name && f.b !== name; });
         Object.keys(state.results).forEach(function (k) { if (k.indexOf(name + "|") === 0 || k.indexOf("|" + name) > -1) delete state.results[k]; });
@@ -367,6 +372,7 @@
   document.getElementById("make-fixtures").addEventListener("click", function () {
     var p = state.players;
     if (p.length < 2) return;
+    if (Object.keys(state.results).length && !window.confirm("في نتايج مسجلة بالفعل. جدول جديد هيمسحها. أكمل؟")) return;
     var fixtures = [];
     for (var i = 0; i < p.length; i++) {
       for (var j = i + 1; j < p.length; j++) fixtures.push({ a: p[i], b: p[j] });
